@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Enseignants — Département Informatique EFREI</title>
+ <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-efrei" data-page="enseignants">
+
+<div id="theme-screen">
+ <div class="theme-screen-inner">
+  <div class="theme-logo-top"><span class="logo-icon">⬡</span> EFREI</div>
+  <h1 class="theme-screen-title">Choisissez votre expérience</h1>
+  <p class="theme-screen-sub">Personnalisez l'ambiance visuelle de votre visite</p>
+  <div class="theme-cards">
+   <div class="theme-card" data-theme="efrei" onclick="selectTheme('efrei')"><div class="theme-card-bg efrei-bg"></div><div class="theme-card-content"><span class="theme-card-icon">🎓</span><h3>EFREI</h3><p>Officiel & Institutionnel</p></div></div>
+   <div class="theme-card" data-theme="jungle" onclick="selectTheme('jungle')"><div class="theme-card-bg jungle-bg"></div><div class="theme-card-content"><span class="theme-card-icon">🌿</span><h3>Jungle</h3><p>Organique & Naturel</p></div></div>
+   <div class="theme-card" data-theme="metal" onclick="selectTheme('metal')"><div class="theme-card-bg metal-bg"></div><div class="theme-card-content"><span class="theme-card-icon">⚙️</span><h3>Métal</h3><p>Industriel & Sombre</p></div></div>
+   <div class="theme-card" data-theme="ocean" onclick="selectTheme('ocean')"><div class="theme-card-bg ocean-bg"></div><div class="theme-card-content"><span class="theme-card-icon">🌊</span><h3>Océan</h3><p>Profond & Serein</p></div></div>
+  </div>
+ </div>
+</div>
+<div id="quiz-modal" class="quiz-modal hidden">
+ <div class="quiz-box">
+  <div id="quiz-step-1">
+   <div class="quiz-icon">🎓</div>
+   <h2>Bienvenue au Département Informatique EFREI !</h2>
+   <p>Êtes-vous intéressé(e) par rejoindre l'EFREI et en savoir plus sur nos formations ?</p>
+   <div class="quiz-buttons"><button class="quiz-btn quiz-yes" onclick="quizYes()">✔ Oui, je suis intéressé(e) !</button><button class="quiz-btn quiz-no" onclick="quizNo()">✖ Non, juste curieux(se)</button></div>
+  </div>
+  <div id="quiz-step-2" class="hidden">
+   <div class="quiz-icon">🚀</div>
+   <h2>Super ! On vous attend !</h2>
+   <p>Vous souhaitez être redirigé(e) vers la page officielle des <strong>Journées Portes Ouvertes</strong> ?</p>
+   <div class="quiz-buttons"><button class="quiz-btn quiz-yes" onclick="quizRedirect()">▶ Oui, m'y emmener !</button><button class="quiz-btn quiz-no" onclick="quizSkip()">▶ Non, continuer la visite</button></div>
+  </div>
+  <div id="quiz-step-end" class="hidden">
+   <div class="quiz-icon">👋</div>
+   <h2>Pas de problème !</h2>
+   <p>Bonne visite ! N'hésitez pas à explorer le site à votre rythme.</p>
+   <div class="quiz-timer-text">Fermeture dans <span id="quiz-countdown">3</span> seconde(s)…</div>
+   <div class="quiz-timer-bar"><div id="quiz-timer-fill"></div></div>
+  </div>
+ </div>
+</div>
+
+<div id="main-site" class="hidden">
+
+<header id="main-header">
+  <div class="header-inner">
+   <a href="index.html" class="header-logo">
+    <span class="logo-icon-header">⬡</span>
+    <span class="logo-text-header">EFREI</span>
+    <span class="logo-dept">Département Informatique</span>
+   </a>
+   <nav class="main-nav" id="main-nav">
+    <div class="nav-indicator" id="nav-indicator"></div>
+        <a href="index.html" class="nav-link" data-page="accueil">Accueil</a>
+        <a href="formations.html" class="nav-link" data-page="formations">Formations</a>
+        <a href="enseignants.html" class="nav-link" data-page="enseignants">Enseignants</a>
+        <a href="vie-etudiante.html" class="nav-link" data-page="vie-etudiante">Vie Étudiante</a>
+        <a href="partenariats.html" class="nav-link" data-page="partenariats">Partenariats</a>
+        <a href="contact.html" class="nav-link" data-page="contact">Contact</a>
+        <a href="a-propos.html" class="nav-link" data-page="a-propos">À propos</a>
+   </nav>
+   <div class="header-actions">
+
+<div class="header-socials">
+ <a href="https://www.instagram.com/efrei_paris/" target="_blank" rel="noopener" class="social-icon-link" title="Instagram EFREI">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+  <span>@efrei_paris</span>
+ </a>
+ <a href="https://www.tiktok.com/@be.efrei" target="_blank" rel="noopener" class="social-icon-link" title="TikTok EFREI">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.75a4.85 4.85 0 0 1-1.01-.06z"></path></svg>
+  <span>@be.efrei</span>
+ </a>
+ <a href="https://www.facebook.com/EfreiParis/" target="_blank" rel="noopener" class="social-icon-link" title="Facebook EFREI">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+  <span>EfreiParis</span>
+ </a>
+</div>
+
+    <button class="btn-theme-switch" onclick="showThemeScreen()">🎨 Thème</button>
+    <a href="https://www.efrei.fr/evenement/journees-portes-ouvertes/" target="_blank" rel="noopener" class="btn-cta-header">JPO</a>
+   </div>
+   <button class="burger" onclick="toggleMenu()">☰</button>
+  </div>
+  <div class="mobile-menu hidden" id="mobile-menu">
+      <a href="index.html" data-page="accueil" onclick="toggleMenu()">Accueil</a>
+      <a href="formations.html" data-page="formations" onclick="toggleMenu()">Formations</a>
+      <a href="enseignants.html" data-page="enseignants" onclick="toggleMenu()">Enseignants</a>
+      <a href="vie-etudiante.html" data-page="vie-etudiante" onclick="toggleMenu()">Vie Étudiante</a>
+      <a href="partenariats.html" data-page="partenariats" onclick="toggleMenu()">Partenariats</a>
+      <a href="contact.html" data-page="contact" onclick="toggleMenu()">Contact</a>
+      <a href="a-propos.html" data-page="a-propos" onclick="toggleMenu()">À propos</a>
+  </div>
+</header>
+
+
+<main id="page-enseignants" class="page-main">
+ <section id="enseignants" class="section-light">
+  <div class="container">
+   <h2 class="section-title">Corps Enseignant & Recherche</h2>
+   <p class="section-sub">Des enseignants, chercheurs et intervenants professionnels au service des projets informatiques.</p>
+   <div class="research-domains"><h3 class="sub-section-title">▶ Domaines d'expertise et de recherche</h3><div class="domain-tags"><span class="domain-tag">Intelligence Artificielle</span><span class="domain-tag">Cloud Computing</span><span class="domain-tag">Cyberdéfense</span><span class="domain-tag">Big Data</span><span class="domain-tag">Systèmes Embarqués</span><span class="domain-tag">Machine Learning</span><span class="domain-tag">Blockchain</span><span class="domain-tag">Réseaux 5G/6G</span></div></div>
+   <div class="teachers-grid">
+    <article class="teacher-card"><div class="teacher-photo"><img src="assets/nicolas_flasque.png" alt="Nicolas Flasque"></div><div class="teacher-info"><h4>Nicolas Flasque</h4><p class="teacher-role">Enseignant – Ingénieur Pédagogique</p><p>Ingénieur et docteur en informatique, il intervient sur la programmation et les méthodes d’apprentissage.</p></div></article>
+    <article class="teacher-card"><div class="teacher-photo"><img src="assets/marwa_harzi.png" alt="Marwa Harzi"></div><div class="teacher-info"><h4>Marwa Harzi</h4><p class="teacher-role">Enseignante-chercheuse</p><p>Ses travaux portent sur les réseaux de communication et les systèmes d’information.</p></div></article>
+    <article class="teacher-card"><div class="teacher-photo"><img src="assets/asma_gabis.png" alt="Asma Gabis"></div><div class="teacher-info"><h4>Asma Gabis</h4><p class="teacher-role">Enseignante-chercheuse et responsable du département informatique</p><p>Elle accompagne les étudiants sur les sujets liés aux systèmes, réseaux et projets informatiques.</p></div></article>
+    <article class="teacher-card"><div class="teacher-photo"><img src="assets/khodor_hammoud.png" alt="Khodor Hammoud"></div><div class="teacher-info"><h4>Khodor Hammoud</h4><p class="teacher-role">Enseignant-chercheur Data & IA</p><p>Il travaille sur les données, l’intelligence artificielle et les projets de recherche appliquée.</p></div></article>
+    <article class="teacher-card"><div class="teacher-photo"><img src="assets/mohamad_ghassany.png" alt="Mohamad Ghassany"></div><div class="teacher-info"><h4>Mohamad Ghassany</h4><p class="teacher-role">Enseignant-chercheur Data and Artificial Intelligence</p><p>Il enseigne les mathématiques appliquées, la data et l’IA dans le cycle ingénieur.</p></div></article>
+    <article class="teacher-card"><div class="teacher-photo"><img src="assets/ilyes_jenhani.png" alt="Ilyes Jenhani"></div><div class="teacher-info"><h4>Ilyes Jenhani</h4><p class="teacher-role">Enseignant-chercheur Software Engineering</p><p>Il intervient en génie logiciel, architectures et projets de développement.</p></div></article>
+    <article class="teacher-card"><div class="teacher-photo"><img src="assets/jean_charles_huet.png" alt="Jean-Charles Huet"></div><div class="teacher-info"><h4>Jean-Charles Huet</h4><p class="teacher-role">Enseignant-chercheur Logiciels et SI</p><p>Il accompagne les projets liés aux systèmes d’information et à la qualité logicielle.</p></div></article>
+    <article class="teacher-card"><div class="teacher-photo"><img src="assets/johannes_gomolka.png" alt="Johannes Gomolka"></div><div class="teacher-info"><h4>Johannes Gomolka</h4><p class="teacher-role">Enseignant-chercheur Sécurité et Finance</p><p>Il travaille sur la sécurité, la confiance numérique et les usages IT pour la finance.</p></div></article>
+    <article class="teacher-card"><div class="teacher-photo"><img src="assets/yvan_guifo_fodjo.png" alt="Yvan Guifo Fodjo"></div><div class="teacher-info"><h4>Yvan Guifo Fodjo</h4><p class="teacher-role">Enseignant-chercheur en informatique</p><p>Ses domaines portent sur la modélisation, la vérification et l’informatique théorique.</p></div></article>
+    <article class="teacher-card"><div class="teacher-photo"><img src="assets/mohamed_hamidi.png" alt="Mohamed Hamidi"></div><div class="teacher-info"><h4>Mohamed Hamidi</h4><p class="teacher-role">Enseignant-chercheur en informatique</p><p>Il intervient notamment en programmation web HTML, CSS et JavaScript.</p></div></article>
+   </div>
+  </div>
+ </section>
+</main>
+
+
+<footer id="footer">
+  <div class="footer-inner">
+   <div class="footer-logo"><span><span class="logo-icon-header">⬡</span> EFREI</span><small>Département Informatique</small></div>
+   <div class="footer-links">
+       <a href="formations.html" data-page="formations">Formations</a>
+       <a href="enseignants.html" data-page="enseignants">Enseignants</a>
+       <a href="vie-etudiante.html" data-page="vie-etudiante">Vie Étudiante</a>
+       <a href="partenariats.html" data-page="partenariats">Partenariats</a>
+       <a href="contact.html" data-page="contact">Contact</a>
+       <a href="a-propos.html" data-page="a-propos">À propos</a>
+   </div>
+   <div class="footer-socials">
+    <a href="https://www.instagram.com/efrei_paris/" target="_blank" rel="noopener" class="footer-social-btn" title="Instagram">Instagram</a>
+    <a href="https://www.tiktok.com/@be.efrei" target="_blank" rel="noopener" class="footer-social-btn" title="TikTok">TikTok</a>
+    <a href="https://www.facebook.com/EfreiParis/" target="_blank" rel="noopener" class="footer-social-btn" title="Facebook">Facebook</a>
+   </div>
+   <div class="footer-accreditations"><span class="accreditation-badge">CGE</span><span class="accreditation-badge">CTI</span><span class="accreditation-badge">EESPIG</span></div>
+  </div>
+  <div class="footer-bottom"><p>© 2025 EFREI Paris – Panthéon Assas Université · Département Informatique</p></div>
+</footer>
+
+</div>
+<script src="script.js"></script>
+</body>
+</html>
